@@ -8,84 +8,99 @@
    PRELOADER
    ============================================================ */
 (function() {
-  // Always start at top on page load
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
   const preloader = document.getElementById('preloader');
   if (!preloader) return;
 
-  // Prevent scrolling while loading
   document.body.style.overflow = 'hidden';
 
   const barFill = preloader.querySelector('.preloader__bar-fill');
   const percentEl = document.getElementById('preloaderPercent');
-  const MIN_DISPLAY = 1200;
-  const startTime = Date.now();
+  
   let currentPercent = 0;
   let targetPercent = 0;
-  let rafId;
+  let isDone = false;
 
-  // Smoothly animate percentage counter
-  function animatePercent() {
-    if (currentPercent < targetPercent) {
-      currentPercent += Math.max(1, Math.floor((targetPercent - currentPercent) * 0.15));
-      if (currentPercent > targetPercent) currentPercent = targetPercent;
-      if (percentEl) percentEl.textContent = currentPercent + '%';
-      if (barFill) barFill.style.width = currentPercent + '%';
+  // Smoother continuous animation
+  function updateProgress() {
+    if (isDone && currentPercent >= 99) {
+      currentPercent = 100;
+      if (percentEl) percentEl.textContent = '100%';
+      if (barFill) barFill.style.width = '100%';
+      
+      setTimeout(finishLoading, 500);
+      return;
     }
+
+    if (currentPercent < targetPercent) {
+      // Easing: move faster when far, slower when close
+      const diff = targetPercent - currentPercent;
+      currentPercent += Math.max(0.1, diff * 0.05);
+      
+      if (currentPercent > 100) currentPercent = 100;
+      
+      const displayPercent = Math.floor(currentPercent);
+      if (percentEl) percentEl.textContent = displayPercent + '%';
+      if (barFill) barFill.style.width = displayPercent + '%';
+    }
+
     if (currentPercent < 100) {
-      rafId = requestAnimationFrame(animatePercent);
+      requestAnimationFrame(updateProgress);
     }
   }
 
-  // Simulate loading progress
-  function simulateProgress() {
+  function simulateLoading() {
+    // Realistic non-linear progress
     const steps = [
-      { at: 200,  to: 30  },
-      { at: 600,  to: 55  },
-      { at: 1000, to: 75  },
-      { at: 1500, to: 88  },
-      { at: 2000, to: 95  },
+      { t: 0,    p: 15 },
+      { t: 400,  p: 35 },
+      { t: 1000, p: 60 },
+      { t: 1800, p: 85 },
+      { t: 2500, p: 92 },
+      { t: 4000, p: 98 },
     ];
-    steps.forEach(s => {
-      setTimeout(() => { targetPercent = s.to; }, s.at);
+
+    steps.forEach(step => {
+      setTimeout(() => { if (!isDone) targetPercent = step.p; }, step.t);
     });
   }
 
-  function hidePreloader() {
-    // Jump to 100%
+  function finishLoading() {
+    if (preloader.classList.contains('is-hidden')) return;
+    
+    preloader.classList.add('is-hidden');
+    document.body.style.overflow = '';
+    
+    // Premium reveal animation using GSAP if available
+    if (window.gsap) {
+      gsap.from('.hero__title-massive', {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power4.out',
+        delay: 0.2
+      });
+    }
+    
+    setTimeout(() => preloader.remove(), 1000);
+  }
+
+  // Start the show
+  requestAnimationFrame(updateProgress);
+  simulateLoading();
+
+  window.addEventListener('load', () => {
+    isDone = true;
     targetPercent = 100;
-    const elapsed = Date.now() - startTime;
-    const remaining = Math.max(0, MIN_DISPLAY - elapsed);
+  });
 
-    setTimeout(() => {
-      // Ensure 100% is shown
-      if (percentEl) percentEl.textContent = '100%';
-      if (barFill) barFill.style.width = '100%';
-
-      // Small pause at 100% before hiding
-      setTimeout(() => {
-        preloader.classList.add('is-hidden');
-        document.body.style.overflow = ''; // Restore scrolling
-        preloader.addEventListener('transitionend', () => {
-          cancelAnimationFrame(rafId);
-          preloader.remove();
-        }, { once: true });
-      }, 400);
-    }, remaining);
-  }
-
-  simulateProgress();
-  animatePercent();
-
-  if (document.readyState === 'complete') {
-    hidePreloader();
-  } else {
-    window.addEventListener('load', hidePreloader);
-  }
+  // Fallback if load event takes too long
+  setTimeout(() => {
+    isDone = true;
+    targetPercent = 100;
+  }, 6000);
 })();
 
 /* ============================================================
