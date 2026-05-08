@@ -1,576 +1,874 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Nguyen Van Hanh — Business Analyst & UX/UI Designer based in Ho Chi Minh City."
+    />
+    <title>Nguyen Van Hanh · BA & UX/UI Portfolio</title>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Portfolio of Nguyen Van Hanh — Business Analyst & UX/UI Designer based in Ho Chi Minh City.">
-  <title>Nguyen Van Hanh · BA & UX/UI Portfolio</title>
+    <!-- Preload Critical Assets -->
+  <link rel="preload" href="animation-bike.gif" as="image">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" as="style">
 
   <!-- Design System CSS -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
-  <!-- Page-specific styles -->
-  <link rel="stylesheet" href="css/layout.css">
 
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body class="page-enter">
-
-  <!-- ============================================================
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+    <!-- ============================================================
      PRELOADER
      ============================================================ -->
-  <div id="preloader" class="preloader">
-    <div class="preloader__content">
-      <!-- Premium Logo Animation -->
-      <div class="preloader__logo-box">
-        <div class="preloader__ring"></div>
-        <div class="preloader__ring preloader__ring--2"></div>
-        <span class="preloader__brand-text">Hanh</span>
-      </div>
-
-      <!-- Loading Text -->
-      <div class="preloader__text">
-        <span class="preloader__greeting">Welcome to my Portfolio</span>
-        <span class="preloader__name">Nguyen Van Hanh</span>
-      </div>
-
-      <!-- Progress Section -->
-      <div class="preloader__progress-container">
-        <div class="preloader__bar">
-          <div class="preloader__bar-fill"></div>
+    <div id="preloader" class="preloader">
+      <div class="preloader__content">
+        <!-- Sparkling Mirror Text Section -->
+        <div class="preloader__text sparkle-container" aria-label="Loading Nguyen Van Hanh Portfolio">
+          <span class="preloader__greeting sparkle-reveal">Welcome to the journey of</span>
+          <h1 class="sparkle-text" id="sparkleName">HANH</h1>
         </div>
-        <span class="preloader__percent" id="preloaderPercent">0%</span>
+
+        <!-- Active GIF Animation Section -->
+        <div class="preloader__animation-container">
+          <img
+            src="animation-bike.gif"
+            alt="Loading Animation"
+            class="preloader__gif"
+            id="preloaderGif"
+          />
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- ============================================================
+    <!-- Custom Cursor Elements -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- ============================================================
      NAVBAR
      ============================================================ -->
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="navbar__inner container">
-      <!-- Brand -->
-      <a href="#" class="navbar__brand" aria-label="Home">
-        <span class="navbar__brand-script">Hanh</span>
-      </a>
+    <nav
+      class="navbar"
+      id="navbar"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <div class="navbar__inner container">
+        <!-- Brand -->
+        <a href="#" class="navbar__brand" aria-label="Home">
+          <span class="navbar__brand-script">Hanh</span>
+        </a>
 
-      <!-- Navigation links -->
-      <div class="navbar__links" id="desktopNav">
-        <a href="#about" class="navbar__link" data-section="about">
-          <span class="bracket">(</span> ABOUT <span class="bracket">)</span>
-        </a>
-        <a href="#experience" class="navbar__link" data-section="experience">
-          <span class="bracket">(</span> EXPERIENCES <span class="bracket">)</span>
-        </a>
-        <a href="#skills" class="navbar__link" data-section="skills">
-          <span class="bracket">(</span> SKILLS <span class="bracket">)</span>
-        </a>
-        <a href="#contact" class="navbar__link" data-section="contact">
-          <span class="bracket">(</span> CONTACT <span class="bracket">)</span>
-        </a>
-      </div>
-
-      <!-- Right side: Dynamic Contact/Avatar -->
-      <div class="navbar__dynamic-contact">
-        <div class="navbar__phone-wrap" id="navPhone">
-          <a href="tel:0866003201" class="navbar__phone">+0866 003 201</a>
+        <!-- Navigation links -->
+        <div class="navbar__links" id="desktopNav">
+          <a href="#about" class="navbar__link" data-section="about">
+            <span class="bracket">(</span> ABOUT <span class="bracket">)</span>
+          </a>
+          <a href="#experience" class="navbar__link" data-section="experience">
+            <span class="bracket">(</span> EXPERIENCES
+            <span class="bracket">)</span>
+          </a>
+          <a href="#skills" class="navbar__link" data-section="skills">
+            <span class="bracket">(</span> SKILLS <span class="bracket">)</span>
+          </a>
+          <a href="#contact" class="navbar__link" data-section="contact">
+            <span class="bracket">(</span> CONTACT
+            <span class="bracket">)</span>
+          </a>
         </div>
-        <div class="navbar__avatar" id="navAvatar">
-          <div class="navbar__avatar-inner">
-            <img src="" alt="Hanh" id="navAvatarImg" class="hidden" data-flip-id="avatar">
-            <div class="navbar__avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+
+        <!-- Right side: Dynamic Contact/Avatar -->
+        <div class="navbar__dynamic-contact">
+          <div class="navbar__phone-wrap" id="navPhone">
+            <a href="tel:0866003201" class="navbar__phone">+0866 003 201</a>
+          </div>
+          <div class="navbar__avatar" id="navAvatar">
+            <div class="navbar__avatar-inner">
+              <img
+                src=""
+                alt="Hanh"
+                id="navAvatarImg"
+                class="hidden"
+                data-flip-id="avatar"
+                loading="lazy"
+              />
+              <div class="navbar__avatar-placeholder">
+                <i class="fa-solid fa-user"></i>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- Hamburger (Mobile) -->
+        <button
+          class="navbar__hamburger"
+          id="hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </div>
 
-      <!-- Hamburger (Mobile) -->
-      <button class="navbar__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"
-        aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="navbar__mobile-menu" id="mobileMenu" role="menu">
-      <a href="#about" class="navbar__mobile-link">
-        <span class="bracket">(</span> About <span class="bracket">)</span>
-      </a>
-      <a href="#experience" class="navbar__mobile-link">
-        <span class="bracket">(</span> Experiences <span class="bracket">)</span>
-      </a>
-      <a href="#skills" class="navbar__mobile-link">
-        <span class="bracket">(</span> Skills <span class="bracket">)</span>
-      </a>
-      <a href="#contact" class="navbar__mobile-link">
-        <span class="bracket">(</span> Contact <span class="bracket">)</span>
-      </a>
-    </div>
-  </nav>
-  <!-- ============================================================
+      <!-- Mobile menu -->
+      <div class="navbar__mobile-menu" id="mobileMenu" role="menu">
+        <a href="#about" class="navbar__mobile-link">
+          <span class="bracket">(</span> About <span class="bracket">)</span>
+        </a>
+        <a href="#experience" class="navbar__mobile-link">
+          <span class="bracket">(</span> Experiences
+          <span class="bracket">)</span>
+        </a>
+        <a href="#skills" class="navbar__mobile-link">
+          <span class="bracket">(</span> Skills <span class="bracket">)</span>
+        </a>
+        <a href="#contact" class="navbar__mobile-link">
+          <span class="bracket">(</span> Contact <span class="bracket">)</span>
+        </a>
+      </div>
+    </nav>
+    <!-- ============================================================
      HERO
      ============================================================ -->
-  <section id="hero" class="hero" aria-label="Hero">
-    <!-- Clean white/light background -->
-    <div class="hero__bg-clean"></div>
+    <section id="hero" class="hero" aria-label="Hero">
+      <!-- Clean white/light background -->
+      <div class="hero__bg-clean"></div>
 
-    <div class="hero__inner container">
-      <div class="hero__top">
-        <div class="hero__title-wrapper reveal">
-          <h1 class="hero__title-massive">
-            Business Analyst <span class="hero__amp">&amp;</span> UX/UI Designer.
-          </h1>
-        </div>
-        
-        <div class="hero__right">
-          <div class="hero__photo-wrapper reveal-right">
-            <!-- Placeholder for user's photo -->
-            <div class="hero__photo-placeholder">
-              <i class="fa-regular fa-image"></i>
-              <span>Your Photo Here</span>
-            </div>
-            <!-- When you have a photo, add the src here and remove the 'hidden' class -->
-            <img src="" alt="Nguyen Van Hanh" class="hero__photo hidden" id="userPhoto" data-flip-id="avatar">
+      <div class="hero__inner container">
+        <div class="hero__top">
+          <div class="hero__title-wrapper">
+            <h1 class="hero__title-massive" id="heroTitle">
+              <span class="word">Business</span>
+              <span class="word">Analyst</span>
+              <span class="hero__amp">&amp;</span> <br />
+              <span class="word">UX/UI</span>
+              <span class="word">Designer.</span>
+            </h1>
           </div>
-          
-          <div class="hero__intro reveal-stagger">
-            <p class="hero__intro-text">
-              Hi, I'm <strong>Nguyen Van Hanh</strong>, a professional bridging the gap between business needs and intuitive digital experiences.
-            </p>
-            <div class="hero__actions">
-              <a href="#experience" class="btn btn-primary btn-md">
-                View Work <i class="fa-solid fa-arrow-down" style="margin-left: 8px;"></i>
-              </a>
+
+          <div class="hero__right">
+            <div class="hero__photo-wrapper reveal-right">
+              <!-- Placeholder for user's photo -->
+              <div class="hero__photo-placeholder">
+                <i class="fa-regular fa-image"></i>
+                <span>Your Photo Here</span>
+              </div>
+              <!-- When you have a photo, add the src here and remove the 'hidden' class -->
+              <img
+                src=""
+                alt="Nguyen Van Hanh"
+                class="hero__photo hidden"
+                id="userPhoto"
+                data-flip-id="avatar"
+                loading="eager"
+                decodings="async"
+              />
+            </div>
+
+            <div class="hero__intro reveal-stagger">
+              <p class="hero__intro-text">
+                Hi, I'm <strong>Nguyen Van Hanh</strong>, a professional
+                bridging the gap between business needs and intuitive digital
+                experiences.
+              </p>
+              <div class="hero__actions">
+                <a href="#experience" class="btn btn-primary btn-md">
+                  View Work
+                  <i
+                    class="fa-solid fa-arrow-down"
+                    style="margin-left: 8px"
+                  ></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="scroll-indicator">
+          <div class="scroll-indicator__mouse">
+            <div class="scroll-indicator__wheel"></div>
+          </div>
+          <span class="scroll-indicator__text">Scroll Down</span>
+        </div>
+      </div>
+
+      <!-- Infinite Marquee for Tools/Skills - Outside container for full-width -->
+      <div class="hero__marquee-wrapper reveal">
+        <div class="hero__marquee">
+          <div class="hero__marquee-track">
+            <!-- Item set 1 -->
+            <div class="marquee-item" aria-label="Figma">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="marquee-item" aria-label="Data Analysis">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="marquee-item" aria-label="Wireframing">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="marquee-item" aria-label="HTML/CSS">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="marquee-item" aria-label="User Research">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="marquee-item" aria-label="Agile/Scrum">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="marquee-item" aria-label="Jira">
+              <i class="fa-brands fa-jira"></i>
+            </div>
+            <div class="marquee-item" aria-label="Confluence">
+              <i class="fa-brands fa-confluence"></i>
+            </div>
+
+            <!-- Item set 2 -->
+            <div class="marquee-item" aria-label="Figma">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="marquee-item" aria-label="Data Analysis">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="marquee-item" aria-label="Wireframing">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="marquee-item" aria-label="HTML/CSS">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="marquee-item" aria-label="User Research">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="marquee-item" aria-label="Agile/Scrum">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="marquee-item" aria-label="Jira">
+              <i class="fa-brands fa-jira"></i>
+            </div>
+            <div class="marquee-item" aria-label="Confluence">
+              <i class="fa-brands fa-confluence"></i>
+            </div>
+
+            <!-- Item set 3 -->
+            <div class="marquee-item" aria-label="Figma">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="marquee-item" aria-label="Data Analysis">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="marquee-item" aria-label="Wireframing">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="marquee-item" aria-label="HTML/CSS">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="marquee-item" aria-label="User Research">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="marquee-item" aria-label="Agile/Scrum">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="marquee-item" aria-label="Jira">
+              <i class="fa-brands fa-jira"></i>
+            </div>
+            <div class="marquee-item" aria-label="Confluence">
+              <i class="fa-brands fa-confluence"></i>
+            </div>
+
+            <!-- Item set 4 -->
+            <div class="marquee-item" aria-label="Figma">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="marquee-item" aria-label="Data Analysis">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="marquee-item" aria-label="Wireframing">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="marquee-item" aria-label="HTML/CSS">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="marquee-item" aria-label="User Research">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="marquee-item" aria-label="Agile/Scrum">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="marquee-item" aria-label="Jira">
+              <i class="fa-brands fa-jira"></i>
+            </div>
+            <div class="marquee-item" aria-label="Confluence">
+              <i class="fa-brands fa-confluence"></i>
+            </div>
+
+            <!-- Item set 5 (Extra for wide screens) -->
+            <div class="marquee-item" aria-label="Figma">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="marquee-item" aria-label="Data Analysis">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="marquee-item" aria-label="Wireframing">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="marquee-item" aria-label="HTML/CSS">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="marquee-item" aria-label="User Research">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="marquee-item" aria-label="Agile/Scrum">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="marquee-item" aria-label="Jira">
+              <i class="fa-brands fa-jira"></i>
+            </div>
+            <div class="marquee-item" aria-label="Confluence">
+              <i class="fa-brands fa-confluence"></i>
+            </div>
+
+            <!-- Item set 6 (Extra for wide screens) -->
+            <div class="marquee-item" aria-label="Figma">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="marquee-item" aria-label="Data Analysis">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="marquee-item" aria-label="Wireframing">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="marquee-item" aria-label="HTML/CSS">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="marquee-item" aria-label="User Research">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="marquee-item" aria-label="Agile/Scrum">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="marquee-item" aria-label="Jira">
+              <i class="fa-brands fa-jira"></i>
+            </div>
+            <div class="marquee-item" aria-label="Confluence">
+              <i class="fa-brands fa-confluence"></i>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Infinite Marquee for Tools/Skills - Outside container for full-width -->
-    <div class="hero__marquee-wrapper reveal">
-      <div class="hero__marquee">
-        <div class="hero__marquee-track">
-          <!-- Item set 1 -->
-          <div class="marquee-item" aria-label="Figma"><i class="fa-brands fa-figma"></i></div>
-          <div class="marquee-item" aria-label="Data Analysis"><i class="fa-solid fa-chart-line"></i></div>
-          <div class="marquee-item" aria-label="Wireframing"><i class="fa-solid fa-sitemap"></i></div>
-          <div class="marquee-item" aria-label="HTML/CSS"><i class="fa-solid fa-code"></i></div>
-          <div class="marquee-item" aria-label="User Research"><i class="fa-solid fa-users"></i></div>
-          <div class="marquee-item" aria-label="Agile/Scrum"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="marquee-item" aria-label="Jira"><i class="fa-brands fa-jira"></i></div>
-          <div class="marquee-item" aria-label="Confluence"><i class="fa-brands fa-confluence"></i></div>
-          
-          <!-- Item set 2 -->
-          <div class="marquee-item" aria-label="Figma"><i class="fa-brands fa-figma"></i></div>
-          <div class="marquee-item" aria-label="Data Analysis"><i class="fa-solid fa-chart-line"></i></div>
-          <div class="marquee-item" aria-label="Wireframing"><i class="fa-solid fa-sitemap"></i></div>
-          <div class="marquee-item" aria-label="HTML/CSS"><i class="fa-solid fa-code"></i></div>
-          <div class="marquee-item" aria-label="User Research"><i class="fa-solid fa-users"></i></div>
-          <div class="marquee-item" aria-label="Agile/Scrum"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="marquee-item" aria-label="Jira"><i class="fa-brands fa-jira"></i></div>
-          <div class="marquee-item" aria-label="Confluence"><i class="fa-brands fa-confluence"></i></div>
-
-          <!-- Item set 3 -->
-          <div class="marquee-item" aria-label="Figma"><i class="fa-brands fa-figma"></i></div>
-          <div class="marquee-item" aria-label="Data Analysis"><i class="fa-solid fa-chart-line"></i></div>
-          <div class="marquee-item" aria-label="Wireframing"><i class="fa-solid fa-sitemap"></i></div>
-          <div class="marquee-item" aria-label="HTML/CSS"><i class="fa-solid fa-code"></i></div>
-          <div class="marquee-item" aria-label="User Research"><i class="fa-solid fa-users"></i></div>
-          <div class="marquee-item" aria-label="Agile/Scrum"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="marquee-item" aria-label="Jira"><i class="fa-brands fa-jira"></i></div>
-          <div class="marquee-item" aria-label="Confluence"><i class="fa-brands fa-confluence"></i></div>
-
-          <!-- Item set 4 -->
-          <div class="marquee-item" aria-label="Figma"><i class="fa-brands fa-figma"></i></div>
-          <div class="marquee-item" aria-label="Data Analysis"><i class="fa-solid fa-chart-line"></i></div>
-          <div class="marquee-item" aria-label="Wireframing"><i class="fa-solid fa-sitemap"></i></div>
-          <div class="marquee-item" aria-label="HTML/CSS"><i class="fa-solid fa-code"></i></div>
-          <div class="marquee-item" aria-label="User Research"><i class="fa-solid fa-users"></i></div>
-          <div class="marquee-item" aria-label="Agile/Scrum"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="marquee-item" aria-label="Jira"><i class="fa-brands fa-jira"></i></div>
-          <div class="marquee-item" aria-label="Confluence"><i class="fa-brands fa-confluence"></i></div>
-
-          <!-- Item set 5 (Extra for wide screens) -->
-          <div class="marquee-item" aria-label="Figma"><i class="fa-brands fa-figma"></i></div>
-          <div class="marquee-item" aria-label="Data Analysis"><i class="fa-solid fa-chart-line"></i></div>
-          <div class="marquee-item" aria-label="Wireframing"><i class="fa-solid fa-sitemap"></i></div>
-          <div class="marquee-item" aria-label="HTML/CSS"><i class="fa-solid fa-code"></i></div>
-          <div class="marquee-item" aria-label="User Research"><i class="fa-solid fa-users"></i></div>
-          <div class="marquee-item" aria-label="Agile/Scrum"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="marquee-item" aria-label="Jira"><i class="fa-brands fa-jira"></i></div>
-          <div class="marquee-item" aria-label="Confluence"><i class="fa-brands fa-confluence"></i></div>
-
-          <!-- Item set 6 (Extra for wide screens) -->
-          <div class="marquee-item" aria-label="Figma"><i class="fa-brands fa-figma"></i></div>
-          <div class="marquee-item" aria-label="Data Analysis"><i class="fa-solid fa-chart-line"></i></div>
-          <div class="marquee-item" aria-label="Wireframing"><i class="fa-solid fa-sitemap"></i></div>
-          <div class="marquee-item" aria-label="HTML/CSS"><i class="fa-solid fa-code"></i></div>
-          <div class="marquee-item" aria-label="User Research"><i class="fa-solid fa-users"></i></div>
-          <div class="marquee-item" aria-label="Agile/Scrum"><i class="fa-solid fa-briefcase"></i></div>
-          <div class="marquee-item" aria-label="Jira"><i class="fa-brands fa-jira"></i></div>
-          <div class="marquee-item" aria-label="Confluence"><i class="fa-brands fa-confluence"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
+    <!-- ============================================================
      ABOUT
      ============================================================ -->
-  <section id="about" class="section about-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-header__eyebrow"><i class="fa-solid fa-user-tie"></i> About</span>
-        <h2>Professional Journey & Value Proposition</h2>
-        <p>Bridging Technical Knowledge with Business Efficiency.</p>
-      </div>
-
-      <div class="about__grid">
-        <!-- Bio -->
-        <div class="about__bio reveal-left">
-          <h3 class="about__subtitle">About Me</h3>
-          <p class="text-body-lg">
-            I am <strong>Nguyen Van Hanh</strong>, a recent Information Technology graduate from <strong>Ho Chi Minh
-              City University of Transport</strong>. I possess a deep-rooted passion for technology and its ability to
-            transform business operations.
-          </p>
-          <p>
-            My career is oriented towards <strong>ERP software implementation</strong> and system optimization. I am a
-            self-driven learner who enjoys discovering new technologies and finding ways to express my potential in a
-            professional, growth-oriented environment.
-          </p>
-          <div class="about__tags">
-            <span class="badge badge-primary">ERP Specialist</span>
-            <span class="badge badge-mint">Continuous Learner</span>
-            <span class="badge badge-secondary">Collaborative</span>
-          </div>
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__eyebrow"
+            ><i class="fa-solid fa-user-tie"></i> About</span
+          >
+          <h2>Professional Journey & Value Proposition</h2>
+          <p>Bridging Technical Knowledge with Business Efficiency.</p>
         </div>
 
-        <!-- What I Provide -->
-        <div class="about__services reveal-stagger">
-          <h3 class="about__subtitle">What I Can Provide</h3>
-
-          <div class="service-card">
-            <div class="service-card__icon"><i class="fa-solid fa-server"></i></div>
-            <div class="service-card__content">
-              <h4>ERP Implementation</h4>
-              <p>Passionate about implementing and guiding the deployment of ERP software to improve business logic.</p>
+        <div class="about__grid">
+          <!-- Bio -->
+          <div class="about__bio reveal-left">
+            <h3 class="about__subtitle">About Me</h3>
+            <p class="text-body-lg">
+              I am <strong>Nguyen Van Hanh</strong>, a recent Information
+              Technology graduate from
+              <strong>Ho Chi Minh City University of Transport</strong>. I
+              possess a deep-rooted passion for technology and its ability to
+              transform business operations.
+            </p>
+            <p>
+              My career is oriented towards
+              <strong>ERP software implementation</strong> and system
+              optimization. I am a self-driven learner who enjoys discovering
+              new technologies and finding ways to express my potential in a
+              professional, growth-oriented environment.
+            </p>
+            <div class="about__tags">
+              <span class="badge badge-primary">ERP Specialist</span>
+              <span class="badge badge-mint">Continuous Learner</span>
+              <span class="badge badge-secondary">Collaborative</span>
             </div>
           </div>
 
-          <div class="service-card">
-            <div class="service-card__icon"><i class="fa-solid fa-users-rectangle"></i></div>
-            <div class="service-card__content">
-              <h4>Presentation & Guidance</h4>
-              <p>Proven ability to present, guide, and effectively train users on complex technical systems.</p>
+          <!-- What I Provide -->
+          <div class="about__services reveal-stagger">
+            <h3 class="about__subtitle">What I Can Provide</h3>
+
+            <div class="service-card">
+              <div class="service-card__icon">
+                <i class="fa-solid fa-server"></i>
+              </div>
+              <div class="service-card__content">
+                <h4>ERP Implementation</h4>
+                <p>
+                  Passionate about implementing and guiding the deployment of
+                  ERP software to improve business logic.
+                </p>
+              </div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-card__icon">
+                <i class="fa-solid fa-users-rectangle"></i>
+              </div>
+              <div class="service-card__content">
+                <h4>Presentation & Guidance</h4>
+                <p>
+                  Proven ability to present, guide, and effectively train users
+                  on complex technical systems.
+                </p>
+              </div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-card__icon">
+                <i class="fa-solid fa-people-group"></i>
+              </div>
+              <div class="service-card__content">
+                <h4>Teamwork & Collaboration</h4>
+                <p>
+                  Strong experience in supporting successful product development
+                  through effective communication and group effort.
+                </p>
+              </div>
+            </div>
+
+            <div class="service-card">
+              <div class="service-card__icon">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div class="service-card__content">
+                <h4>Specialized Documentation</h4>
+                <p>
+                  Proficient in reading and understanding specialized English
+                  technical documents to stay ahead of industry trends.
+                </p>
+              </div>
             </div>
           </div>
-
-          <div class="service-card">
-            <div class="service-card__icon"><i class="fa-solid fa-people-group"></i></div>
-            <div class="service-card__content">
-              <h4>Teamwork & Collaboration</h4>
-              <p>Strong experience in supporting successful product development through effective communication and
-                group effort.</p>
-            </div>
-          </div>
-
-          <div class="service-card">
-            <div class="service-card__icon"><i class="fa-solid fa-book-open"></i></div>
-            <div class="service-card__content">
-              <h4>Specialized Documentation</h4>
-              <p>Proficient in reading and understanding specialized English technical documents to stay ahead of
-                industry trends.</p>
-            </div>
-          </div>
-
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================================================
+    <!-- ============================================================
      EXPERIENCE
      ============================================================ -->
-  <section id="experience" class="section experience-section">
-    <div class="container">
+    <section id="experience" class="section experience-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-header reveal-section">
+          <span class="section-header__eyebrow"
+            ><i class="fa-solid fa-briefcase"></i> Experience</span
+          >
+          <h2>Professional Journey</h2>
+          <p>
+            Hands-on roles bridging business requirements and technical
+            implementation.
+          </p>
+        </div>
 
-      <div class="section-header reveal">
-        <span class="section-header__eyebrow"><i class="fa-solid fa-briefcase"></i> Experience</span>
-        <h2>Professional Journey</h2>
-        <p>Hands-on roles bridging business requirements and technical implementation.</p>
-      </div>
-
-      <div class="exp-timeline reveal-stagger">
-
-        <!-- Entry 1: HQSOFT -->
-        <div class="exp-entry card reveal">
-          <div class="exp-entry__header">
-            <div class="exp-entry__meta">
-              <div class="exp-entry__company-wrapper">
-                <h3 class="exp-entry__company">HQSOFT</h3>
-                <span class="badge badge-mint">Intern</span>
+        <div class="experience__list">
+          <!-- HQSOFT EXPERIENCE CARD -->
+          <div class="exp-card reveal-section">
+            <div class="exp-header">
+              <div class="exp-company-info">
+                <div class="exp-company-logo">HQ</div>
+                <div>
+                  <h3 class="exp-company-name">HQSOFT</h3>
+                  <span class="exp-role-tag">Intern</span>
+                </div>
               </div>
-              <div class="exp-entry__tags">
-                <span class="badge badge-primary">Distribution & Retail Solution Expert</span>
+              <div class="exp-meta">
+                <div class="exp-timeline-badge">
+                  <i class="fa-regular fa-calendar-days"></i>
+                  Jul 2024 — Present
+                </div>
+                <div class="exp-location">
+                  <i class="fa-solid fa-location-dot"></i>
+                  Ho Chi Minh City
+                </div>
               </div>
             </div>
-            <div class="exp-entry__info">
-              <div class="exp-entry__date"><i class="fa-regular fa-calendar"></i> Jul 2024 &ndash; Present</div>
-              <div class="exp-entry__location"><i class="fa-solid fa-location-dot"></i> Ho Chi Minh City</div>
-            </div>
-          </div>
 
-          <div class="exp-entry__content">
-            <p class="exp-entry__desc">
-              Working with enterprise-grade Distribution Management Systems (DMS) for FMCG clients. My role involves
-              bridging operational needs with technical execution.
-            </p>
+            <div class="exp-job-title">Distribution & Retail Solution Expert</div>
 
-            <div class="exp-entry__grid">
-              <div class="exp-entry__details">
-                <h4 class="exp-detail-title"><i class="fa-solid fa-list-check"></i> Key Responsibilities</h4>
-                <ul class="exp-entry__list">
+            <div class="exp-content-grid">
+              <div class="exp-responsibilities">
+                <h4 class="exp-section-title">
+                  <i class="fa-solid fa-list-check"></i>
+                  Key Responsibilities
+                </h4>
+                <ul class="exp-list">
                   <li>Elicited business requirements and documented complex operational workflows.</li>
-                  <li>Managed technical documentation including <mark class="exp-highlight">SRS</mark> and <mark
-                      class="exp-highlight">BluePrint</mark>.</li>
-                  <li>Spearheaded the implementation of the <mark class="exp-highlight">MCP (Map Call Plan)</mark>
-                    module.</li>
+                  <li>Managed technical documentation including <span class="badge badge-primary">SRS</span> and <span class="badge badge-primary">BluePrint</span>.</li>
+                  <li>Spearheaded the implementation of the <span class="badge badge-primary">MCP (Map Call Plan)</span> module.</li>
                   <li>Designed high-fidelity mockups in Figma for Retail Visit and Campaign Management.</li>
                 </ul>
               </div>
 
-              <div class="exp-entry__outcomes">
-                <h4 class="exp-detail-title"><i class="fa-solid fa-chart-line"></i> Key Outcomes</h4>
-                <div class="exp-outcome-pills">
-                  <div class="exp-outcome-pill">
+              <div class="exp-outcomes">
+                <h4 class="exp-section-title">
+                  <i class="fa-solid fa-chart-line"></i>
+                  Key Outcomes
+                </h4>
+                <div class="outcome-pill">
+                  <div class="outcome-icon">
                     <i class="fa-solid fa-route"></i>
-                    <span><strong>MCP Deployed</strong>: Optimized sales routes live</span>
                   </div>
-                  <div class="exp-outcome-pill">
-                    <i class="fa-solid fa-file-lines"></i>
-                    <span><strong>SRS Management</strong>: Documentation for 3+ core modules</span>
+                  <div class="outcome-text">
+                    <strong>MCP Deployed</strong>
+                    Optimized sales routes live
+                  </div>
+                </div>
+                <div class="outcome-pill">
+                  <div class="outcome-icon">
+                    <i class="fa-solid fa-file-invoice"></i>
+                  </div>
+                  <div class="outcome-text">
+                    <strong>SRS Management</strong>
+                    Documentation for 3+ core modules
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SICHAIN TECHNOLOGY CARD -->
+          <div class="exp-card reveal-section">
+            <div class="exp-header">
+              <div class="exp-company-info">
+                <div class="exp-company-logo">ST</div>
+                <div>
+                  <h3 class="exp-company-name">Sichain Technology</h3>
+                  <span class="exp-role-tag">2 Months</span>
+                </div>
+              </div>
+              <div class="exp-meta">
+                <div class="exp-timeline-badge">
+                  <i class="fa-regular fa-calendar-days"></i>
+                  2024
+                </div>
+                <div class="exp-location">
+                  <i class="fa-solid fa-location-dot"></i>
+                  Ho Chi Minh City
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-job-title">BA / UI UX Intern</div>
+
+            <div class="exp-content-grid">
+              <div class="exp-responsibilities">
+                <h4 class="exp-section-title">
+                  <i class="fa-solid fa-list-check"></i>
+                  Key Responsibilities
+                </h4>
+                <ul class="exp-list">
+                  <li>Researched Blockchain Networks and Smart Contract logic.</li>
+                  <li>Mapped complex Web3 user flows and designed intuitive interfaces.</li>
+                  <li>Collaborated with developers to translate technical constraints into UI components.</li>
+                </ul>
+              </div>
+
+              <div class="exp-outcomes">
+                <h4 class="exp-section-title">
+                  <i class="fa-solid fa-chart-line"></i>
+                  Key Outcomes
+                </h4>
+                <div class="outcome-pill">
+                  <div class="outcome-icon">
+                    <i class="fa-solid fa-link"></i>
+                  </div>
+                  <div class="outcome-text">
+                    <strong>Web3 Expert</strong>
+                    Translated complex logic into UI
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- Entry 2: Sichain Technology -->
-        <div class="exp-entry card reveal">
-          <div class="exp-entry__header">
-            <div class="exp-entry__meta">
-              <div class="exp-entry__company-wrapper">
-                <h3 class="exp-entry__company">Sichain Technology</h3>
-                <span class="badge badge-mint">2 Months</span>
-              </div>
-              <div class="exp-entry__tags">
-                <span class="badge badge-primary">BA / UI UX Intern</span>
-              </div>
-            </div>
-            <div class="exp-entry__info">
-              <div class="exp-entry__date"><i class="fa-regular fa-calendar"></i> 2024</div>
-              <div class="exp-entry__location"><i class="fa-solid fa-location-dot"></i> Ho Chi Minh City</div>
-            </div>
-          </div>
-
-          <div class="exp-entry__content">
-            <p class="exp-entry__desc">
-              Supported global product development (Singapore, Malaysia, Indonesia) and translated complex business logic
-              into intuitive UI/UX designs.
-            </p>
-
-            <div class="exp-entry__grid">
-              <div class="exp-entry__details">
-                <h4 class="exp-detail-title"><i class="fa-solid fa-list-check"></i> Key Responsibilities</h4>
-                <ul class="exp-entry__list">
-                  <li>Researched <mark class="exp-highlight">Blockchain Networks</mark> and <mark
-                      class="exp-highlight">Smart Contract</mark> logic.</li>
-                  <li>Mapped complex Web3 user flows and designed intuitive interfaces.</li>
-                  <li>Collaborated with developers to translate technical constraints into UI components.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ============================================================
+    <!-- ============================================================
      SKILLS
      ============================================================ -->
-  <section id="skills" class="section skills-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-header__eyebrow"><i class="fa-solid fa-layer-group"></i> Skills</span>
-        <h2>Skills &amp; Tools</h2>
-        <p>Combining analytical thinking with visual design to build products that work and feel great.</p>
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__eyebrow"
+            ><i class="fa-solid fa-layer-group"></i> Skills</span
+          >
+          <h2>Skills &amp; Tools</h2>
+          <p>
+            Combining analytical thinking with visual design to build products
+            that work and feel great.
+          </p>
+        </div>
+
+        <div class="skill-categories reveal-stagger">
+          <!-- Technical Skills -->
+          <div class="skill-category card">
+            <div class="skill-category__header">
+              <div
+                class="skill-category__icon"
+                style="background: #eef2f6; color: #111827"
+              >
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3>Technical Skills</h3>
+            </div>
+            <div class="skill-category__chips">
+              <span class="chip chip--orange"
+                ><i class="fa-solid fa-pen-nib"></i> Sketch</span
+              >
+              <span class="chip chip--blue"
+                ><i class="fa-solid fa-object-group"></i> Wireframe</span
+              >
+              <span class="chip chip--purple"
+                ><i class="fa-solid fa-palette"></i> Mockup</span
+              >
+              <span class="chip chip--cyan"
+                ><i class="fa-solid fa-vial"></i> Prototype</span
+              >
+              <span class="chip chip--gold"
+                ><i class="fa-solid fa-diagram-nested"></i> Use Case</span
+              >
+              <span class="chip chip--blue"
+                ><i class="fa-brands fa-html5"></i> HTML</span
+              >
+              <span class="chip chip--blue"
+                ><i class="fa-brands fa-css3-alt"></i> CSS</span
+              >
+              <span class="chip chip--mint"
+                ><i class="fa-solid fa-check-double"></i> Test Case</span
+              >
+              <span class="chip chip--coral"
+                ><i class="fa-solid fa-gears"></i> ERP/DMS</span
+              >
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="skill-category card">
+            <div class="skill-category__header">
+              <div
+                class="skill-category__icon"
+                style="background: #e6f4ea; color: #137333"
+              >
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <h3>Languages</h3>
+            </div>
+            <div class="skill-category__chips">
+              <span class="chip chip--blue">
+                <i class="fa-solid fa-comments"></i>
+                Vietnamese
+                <small style="opacity: 0.6; font-weight: 400; margin-left: 4px"
+                  >(Native)</small
+                >
+              </span>
+              <span class="chip chip--mint">
+                <i class="fa-solid fa-flag-usa"></i>
+                English
+                <small style="opacity: 0.6; font-weight: 400; margin-left: 4px"
+                  >(Reading & Writing)</small
+                >
+              </span>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-category card">
+            <div class="skill-category__header">
+              <div
+                class="skill-category__icon"
+                style="background: #fce8e6; color: #c5221f"
+              >
+                <i class="fa-solid fa-toolbox"></i>
+              </div>
+              <h3>Tools</h3>
+            </div>
+            <div class="skill-category__chips">
+              <span class="chip chip--figma"
+                ><i class="fa-brands fa-figma"></i> Figma</span
+              >
+              <span class="chip chip--drawio"
+                ><i class="fa-solid fa-diagram-project"></i> Draw.io</span
+              >
+              <span class="chip chip--vscode"
+                ><i class="fa-solid fa-code"></i> VS Code</span
+              >
+              <span class="chip chip--word"
+                ><i class="fa-solid fa-file-word"></i> Word</span
+              >
+              <span class="chip chip--excel"
+                ><i class="fa-solid fa-file-excel"></i> Excel</span
+              >
+              <span class="chip chip--ppt"
+                ><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</span
+              >
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="skill-categories reveal-stagger">
-
-        <!-- Technical Skills -->
-        <div class="skill-category card">
-          <div class="skill-category__header">
-            <div class="skill-category__icon" style="background:#EEF2F6; color:#111827">
-              <i class="fa-solid fa-code"></i>
-            </div>
-            <h3>Technical Skills</h3>
-          </div>
-          <div class="skill-category__chips">
-            <span class="chip chip--orange"><i class="fa-solid fa-pen-nib"></i> Sketch</span>
-            <span class="chip chip--blue"><i class="fa-solid fa-object-group"></i> Wireframe</span>
-            <span class="chip chip--purple"><i class="fa-solid fa-palette"></i> Mockup</span>
-            <span class="chip chip--cyan"><i class="fa-solid fa-vial"></i> Prototype</span>
-            <span class="chip chip--gold"><i class="fa-solid fa-diagram-nested"></i> Use Case</span>
-            <span class="chip chip--blue"><i class="fa-brands fa-html5"></i> HTML</span>
-            <span class="chip chip--blue"><i class="fa-brands fa-css3-alt"></i> CSS</span>
-            <span class="chip chip--mint"><i class="fa-solid fa-check-double"></i> Test Case</span>
-            <span class="chip chip--coral"><i class="fa-solid fa-gears"></i> ERP/DMS</span>
-          </div>
-        </div>
-
-        <!-- Languages -->
-        <div class="skill-category card">
-          <div class="skill-category__header">
-            <div class="skill-category__icon" style="background:#E6F4EA; color:#137333">
-              <i class="fa-solid fa-language"></i>
-            </div>
-            <h3>Languages</h3>
-          </div>
-          <div class="skill-category__chips">
-            <span class="chip chip--blue">
-              <i class="fa-solid fa-comments"></i>
-              Vietnamese <small style="opacity:0.6; font-weight:400; margin-left:4px">(Native)</small>
-            </span>
-            <span class="chip chip--mint">
-              <i class="fa-solid fa-flag-usa"></i>
-              English <small style="opacity:0.6; font-weight:400; margin-left:4px">(Reading & Writing)</small>
-            </span>
-          </div>
-        </div>
-
-        <!-- Tools -->
-        <div class="skill-category card">
-          <div class="skill-category__header">
-            <div class="skill-category__icon" style="background:#FCE8E6; color:#C5221F">
-              <i class="fa-solid fa-toolbox"></i>
-            </div>
-            <h3>Tools</h3>
-          </div>
-          <div class="skill-category__chips">
-            <span class="chip chip--figma"><i class="fa-brands fa-figma"></i> Figma</span>
-            <span class="chip chip--drawio"><i class="fa-solid fa-diagram-project"></i> Draw.io</span>
-            <span class="chip chip--vscode"><i class="fa-solid fa-code"></i> VS Code</span>
-            <span class="chip chip--word"><i class="fa-solid fa-file-word"></i> Word</span>
-            <span class="chip chip--excel"><i class="fa-solid fa-file-excel"></i> Excel</span>
-            <span class="chip chip--ppt"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
+    <!-- ============================================================
      CONTACT
      ============================================================ -->
-  <section id="contact" class="section contact-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-header__eyebrow"><i class="fa-solid fa-paper-plane"></i> Contact</span>
-        <h2>Ready to collaborate?</h2>
-        <p>I'm always open to new opportunities in Product Design and Business Analysis.</p>
-      </div>
-
-      <div class="contact-grid">
-        <!-- Contact info -->
-        <div class="contact-info reveal-left">
-          <div class="contact-info__item">
-            <div class="contact-info__icon"><i class="fa-solid fa-phone"></i></div>
-            <div>
-              <div class="contact-info__label">Phone</div>
-              <a href="tel:0866003201" class="contact-info__value">0866 003 201</a>
-            </div>
-          </div>
-          <div class="contact-info__item">
-            <div class="contact-info__icon"><i class="fa-solid fa-envelope"></i></div>
-            <div>
-              <div class="contact-info__label">Email</div>
-              <a href="mailto:nguyenhanh030201@gmail.com" class="contact-info__value">nguyenhanh030201@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-info__item">
-            <div class="contact-info__icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div>
-              <div class="contact-info__label">Location</div>
-              <span class="contact-info__value">District 9, Ho Chi Minh City</span>
-            </div>
-          </div>
-
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-header__eyebrow"
+            ><i class="fa-solid fa-paper-plane"></i> Contact</span
+          >
+          <h2>Ready to collaborate?</h2>
+          <p>
+            I'm always open to new opportunities in Product Design and Business
+            Analysis.
+          </p>
         </div>
 
-        <!-- Contact form -->
-        <form class="contact-form card reveal-right" id="contactForm" novalidate>
-          <div class="input-group">
-            <label class="input-label" for="contactName">Full name</label>
-            <input class="input" id="contactName" name="name" type="text" placeholder="Your name" required>
-            <span class="input-helper"></span>
+        <div class="contact-grid">
+          <!-- Contact info -->
+          <div class="contact-info reveal-left">
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <div class="contact-info__label">Phone</div>
+                <a href="tel:0866003201" class="contact-info__value"
+                  >0866 003 201</a
+                >
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="contact-info__label">Email</div>
+                <a
+                  href="mailto:nguyenhanh030201@gmail.com"
+                  class="contact-info__value"
+                  >nguyenhanh030201@gmail.com</a
+                >
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="contact-info__label">Location</div>
+                <span class="contact-info__value"
+                  >District 9, Ho Chi Minh City</span
+                >
+              </div>
+            </div>
           </div>
-          <div class="input-group">
-            <label class="input-label" for="contactEmail">Email</label>
-            <input class="input" id="contactEmail" name="email" type="email" placeholder="example@email.com" required>
-            <span class="input-helper"></span>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="contactMsg">Message</label>
-            <textarea class="input" id="contactMsg" name="message" placeholder="Hi Hanh, I'd like to…"
-              required></textarea>
-            <span class="input-helper"></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg" id="contactSubmit">
-            Send message <i class="fa-solid fa-paper-plane"></i>
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================================
+          <!-- Contact form -->
+          <form
+            class="contact-form card reveal-right"
+            id="contactForm"
+            novalidate
+          >
+            <div class="input-group">
+              <label class="input-label" for="contactName">Full name</label>
+              <input
+                class="input"
+                id="contactName"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                required
+              />
+              <span class="input-helper"></span>
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="contactEmail">Email</label>
+              <input
+                class="input"
+                id="contactEmail"
+                name="email"
+                type="email"
+                placeholder="example@email.com"
+                required
+              />
+              <span class="input-helper"></span>
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="contactMsg">Message</label>
+              <textarea
+                class="input"
+                id="contactMsg"
+                name="message"
+                placeholder="Hi Hanh, I'd like to…"
+                required
+              ></textarea>
+              <span class="input-helper"></span>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg"
+              id="contactSubmit"
+            >
+              Send message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
      FOOTER
      ============================================================ -->
-  <footer class="footer" role="contentinfo">
-    <div class="footer__inner container">
-      <div class="footer__brand">
-        NH<span>.</span>
+    <footer class="footer" role="contentinfo">
+      <div class="footer__inner container">
+        <div class="footer__brand">NH<span>.</span></div>
+        <p class="footer__copy">
+          &copy; Nguyen Van Hanh. All rights reserved.
+        </p>
+        <div class="footer__links">
+          <a href="#about">About</a> &nbsp;·&nbsp;
+          <a href="#experience">Experience</a> &nbsp;·&nbsp;
+          <a href="#skills">Skills</a>
+        </div>
       </div>
-      <p class="footer__copy">&copy; 2024 Nguyen Van Hanh. All rights reserved.</p>
-      <div class="footer__links">
-        <a href="#about">About</a> &nbsp;·&nbsp;
-        <a href="#experience">Experience</a> &nbsp;·&nbsp;
-        <a href="#skills">Skills</a>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <!-- Tooltip container -->
-  <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+    <!-- Tooltip container -->
+    <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
 
-  <!-- GSAP for premium animations -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
-  
-  <!-- Main scripts -->
-  <script src="js/main.js"></script>
-</body>
+    <!-- GSAP for premium animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
 
+    <!-- Main scripts -->
+    <script src="js/main.js"></script>
+  </body>
 </html>

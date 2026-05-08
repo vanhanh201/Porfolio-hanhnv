@@ -710,9 +710,17 @@
    FOOTER
    ============================================================ */
 .footer {
+  width: 100%;
   background: var(--color-surface);
   border-top: 1px solid var(--color-border-default);
-  padding-block: var(--space-6);
+  padding-block: var(--pad-compact); /* Ultra-thin: 12px */
+  position: relative;
+  z-index: 10;
+}
+
+/* Ensure enough gap at the end of the page to avoid overlap */
+section:last-of-type {
+  padding-bottom: var(--space-8);
 }
 
 .footer__inner {

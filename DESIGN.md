@@ -4,27 +4,27 @@
 
 - **Primary** (#3B82F6): Blue — main actions, navigation active, brand script
 - **Primary Dark** (#2563EB): Hover states for primary actions
-- **Secondary** (#F97171): Coral — accent highlights, warnings, destructive hover
-- **Tertiary** (#34D399): Mint — success, confirmations, growth accents
+- **Secondary** (#F97171): Coral — accent highlights, warnings
+- **Tertiary** (#34D399): Mint — success, confirmations
 - **Background** (#FFFFFF): Main page background
-- **Surface** (#F9FAFB): Off-white background for sections and cards
+- **Surface** (#FFFFFF): Pure white surface
+- **Surface Alt** (#F9FAFB): Off-white background for sections and cards
 - **Text Primary** (#111827): Main headings and body text
-- **Text Secondary** (#6B7280): Subheadings, descriptions, and metadata
-- **Border Default** (#E5E7EB): Subtle dividers and container outlines
+- **Text Secondary** (#6B7280): Subheadings and metadata
+- **Border Default** (#E5E7EB): Subtle dividers
 
 ## Typography
 
 - **Headline Font**: Figtree (Weight: 700, 800)
-- **Body Font**: DM Sans (Weight: 400, 500, 600)
-- **Brand Font**: Caveat (Weight: 700) — Used for "Hanh" signature
-- **Mono Font**: Inter (Weight: 400, 500)
+- **Body Font**: DM Sans (Weight: 400, 500, 700)
+- **Brand Font**: Caveat (Weight: 700) — Used for "Hanh" logo
+- **Mono Font**: Inter (Weight: 400, 500, 800) — Used for modern accents and logic
 
 - **Display**: Figtree 32px-40px bold, 1.1 line height
 - **Headline**: Figtree 24px bold, 1.2 line height
 - **Subhead**: Figtree 20px semibold, 1.4 line height
 - **Body Large**: DM Sans 17px regular, 1.6 line height
 - **Body**: DM Sans 15px regular, 1.5 line height
-- **Caption**: DM Sans 12px medium, 1.5 line height
 
 ## Spacing & Layout
 
@@ -80,36 +80,38 @@ We use **Font Awesome 6 (Free)** for all icons.
 - `fa-comments`: Native language
 - `fa-flag-usa`: English language
 
+## Preloader (Loading Screen)
+
+- **Concept**: Minimalist & Immersive.
+- **Animation**: Single high-quality GIF (`animation-bike.gif`) centered on a white background.
+- **Visuals**: Borderless GIF container (550px width) that blends seamlessly into the page.
+- **Logic**: Fast simulation (1.5s) with immediate reveal upon window load.
+
+## Premium Features
+
+1. **Custom Cursor**: 
+   - A dual-element cursor: a primary dot and a smooth-trailing follower circle.
+   - Reacts (scales/opacifies) when hovering over interactive elements (links, buttons, cards).
+2. **Glassmorphism Navbar**:
+   - Transparent at the top of the page.
+   - Transitions to a frosted glass effect (blur: 12px, saturate: 180%) upon scroll.
+3. **Smooth Scroll**: Refined JS-based scrolling for a high-end, stable transition between sections.
+4. **Native Lazy Loading**: All images use `loading="lazy"` to optimize initial performance.
 
 ## Components
 
 ### Navbar
-- **Brand**: Signature script in Caveat font (#3B82F6). Rotates on hover.
-- **Links**: Uppercase Figtree. On hover/active, blue brackets `( )` slide in from the sides.
-- **Behavior**: Fixed top. Becomes elevated with a shadow and border on scroll.
+- **Brand**: Stylized signature "Hanh" in Caveat font.
+- **Links**: Modern uppercase Figtree with sliding blue brackets on hover.
+- **Avatar**: Dynamic swap between name and photo on scroll.
 
 ### Buttons
-- **Primary**: Blue background, white text, pill-shaped. Scales down slightly on press.
-- **Secondary**: Light gray background, blue text.
-- **Outline**: Transparent background, 2px gray border. Turns blue on hover.
-- **Ghost**: No background/border. Fills with subtle gray on hover.
-- **Sizes**: SM (36px), MD (48px), LG (56px).
-
-### Badges & Chips
-- **Badges**: Small, rounded indicators for metadata. Used for "Eyebrows" above headings.
-- **Chips**: Larger interactive or descriptive tags.
-    - **Themed Chips**: Specific background/icon colors for tools (e.g., Orange for Figma, Blue for VS Code, Green for Excel).
-    - **Hover**: Chips translate up and gain a shadow on hover.
+- **Primary**: Blue background, pill-shaped, scale effect on click.
+- **Outline**: 1px border, transparent background.
 
 ### Cards
-- **Default Card**: Surface background, 24px radius, subtle shadow.
-- **Service Card**: White background, 16px radius. Icon in a square box that turns blue on hover. Card translates right on hover.
-- **Experience Card (exp-entry)**: Large white card with a header divider. Contains grids for responsibilities and outcome pills.
-
-### Inputs
-- **Style**: 48px height, 12px radius, light gray border.
-- **Focus**: Blue border with a soft blue outer glow (ring).
-- **Error**: Red border with light red background.
+- **Experience Card**: White card with subtle shadow and refined typography.
+- **Service Card**: Icon-based cards that translate and change icon color on hover.
 
 ## Patterns & Sections
 
@@ -134,16 +136,11 @@ We use **Font Awesome 6 (Free)** for all icons.
 
 ## Do's and Don'ts
 
-1. **Do** use a minimum 44px touch target for all buttons and links.
-2. **Do** use "Spring" animations (350ms, cubic-bezier) for interactive transitions.
-3. **Don't** use pure black (#000) for text; use Text Primary (#111827).
-4. **Do** ensure contrast ratios are met for accessibility, especially on badges.
-5. **Don't** over-shadow components; keep shadows "Subtle" or "Medium" unless it's an overlay.
-6. **Do** use semantic HTML (nav, main, section, footer) for better SEO and accessibility.
-7. **Do** use `clamp()` for responsive typography to maintain readability across devices.
-8. **Don't** rely on hover for critical information; ensure mobile users can see all content.
-9. **Do** use the "Eyebrow" pattern to give context to new sections.
-10. **Do** maintain consistent border radii (8px / 12px / 16px / 24px) throughout the UI.
+1. **Do** use `loading="lazy"` for all new images.
+2. **Do** maintain the 1.5s preloader timing for a snappy feel.
+3. **Don't** use borders on the preloader GIF; let it blend.
+4. **Do** use Inter for any modern, high-contrast text accents.
+5. **Do** ensure contrast accessibility for the Blue/White palette.
 
 ## HTML Structure Snippets
 

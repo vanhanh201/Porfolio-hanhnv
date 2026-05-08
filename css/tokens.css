@@ -6,11 +6,7 @@
 /* ============================================================
    GOOGLE FONTS IMPORT
    ============================================================ */
-@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/googlesansflex/v20/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8LHK72qutw.woff2) format('woff2');unicode-range:U+0303-0304, U+0307-0308, U+030A, U+0320, U+0323-0325, U+032D-032E, U+0330-0331, U+060C, U+061B-061C, U+061F, U+0621, U+0640, U+064B-0655, U+0660-066C, U+0670, U+0700-074F, U+0860-086A, U+1DF8, U+1DFA, U+200C-200F, U+25CC, U+2670-2671;}
-@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/googlesansflex/v20/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8LGZ72qutw.woff2) format('woff2');unicode-range:U+02C7, U+0301-0302, U+0304, U+0306-0307, U+0309, U+0323, U+0331, U+200C-200D, U+202E, U+25CC, U+2D30-2D7F;}
-@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/googlesansflex/v20/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8LG272qutw.woff2) format('woff2');unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}
-@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/googlesansflex/v20/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8LG372qutw.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Google Sans Flex';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(https://fonts.gstatic.com/s/googlesansflex/v20/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8LG572o.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&family=Inter:wght@400;500&display=swap');
 
 /* Google Symbols */
 @import url('https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
@@ -19,46 +15,46 @@
    COLOR TOKENS
    ============================================================ */
 :root {
-  /* Brand Colors - Antigravity Style */
-  --color-primary:     #202124;   /* Google Dark Gray */
-  --color-primary-dk:  #000000;   /* Pure Black */
-  --color-secondary:   #5F6368;   /* Google Mid Gray */
-  --color-tertiary:    #E8EAED;   /* Google Light Gray */
+  /* Brand Colors - Official DESIGN.md Palette */
+  --color-primary:     #3B82F6;   /* Blue — main actions */
+  --color-primary-dk:  #2563EB;   /* Hover states */
+  --color-secondary:   #F97171;   /* Coral — accent highlights */
+  --color-tertiary:    #34D399;   /* Mint — success accents */
 
   /* Semantic Colors */
-  --color-success:     #1E8E3E;
+  --color-success:     #34D399;
   --color-warning:     #F9AB00;
   --color-error:       #D93025;
   --color-error-dk:    #B31412;
-  --color-info:        #1A73E8;
+  --color-info:        #3B82F6;
   
-  /* Surface / Background */
+  /* Surface / Background - Clean & Professional */
   --color-bg:          #FFFFFF;   /* Pure White */
-  --color-surface:     #FFFFFF;   /* Pure White */
-  --color-surface-alt: #F8F9FA;   /* Very light gray for contrast */
+  --color-surface:     #FFFFFF;   
+  --color-surface-alt: #F9FAFB;   /* Off-white for sections */
 
   /* Text */
-  --color-text-primary:   #202124;
-  --color-text-secondary: #5F6368;
+  --color-text-primary:   #111827;
+  --color-text-secondary: #6B7280;
   --color-text-disabled:  #9AA0A6;
   --color-text-on-primary:#FFFFFF;
 
   /* Border */
-  --color-border-default:  #DADCE0;
-  --color-border-strong:   #BDC1C6;
-  --color-border-focus:    #1A73E8;
+  --color-border-default:  #E5E7EB;
+  --color-border-strong:   #D1D5DB;
+  --color-border-focus:    #3B82F6;
   --color-border-error:    #D93025;
 
   /* Chip / Badge Tokens */
-  --color-chip-bg:     #F1F3F4;
-  --color-chip-text:   #202124;
+  --color-chip-bg:     #F3F4F6;
+  --color-chip-text:   #111827;
   
-  --color-badge-mint-bg:   #E6F4EA;
-  --color-badge-mint-text: #137333;
-  --color-badge-blue-bg:   #E8F0FE;
-  --color-badge-blue-text: #1967D2;
-  --color-badge-gray-bg:   #F1F3F4;
-  --color-badge-gray-text: #5F6368;
+  --color-badge-mint-bg:   #ECFDF5;
+  --color-badge-mint-text: #059669;
+  --color-badge-blue-bg:   #EFF6FF;
+  --color-badge-blue-text: #2563EB;
+  --color-badge-gray-bg:   #F3F4F6;
+  --color-badge-gray-text: #4B5563;
 
   /* Tooltip */
   --color-tooltip-bg:  #202124;
@@ -67,27 +63,28 @@
   /* ============================================================
      TYPOGRAPHY TOKENS
      ============================================================ */
-  --font-heading: 'Google Sans Flex', 'Google Sans', sans-serif;
-  --font-body:    'Google Sans Flex', 'Google Sans', sans-serif;
-  --font-mono:    monospace;
+  --font-heading: 'Figtree', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'Inter', monospace;
+  --font-brand:   'Caveat', cursive;
 
   /* Font Sizes */
-  --text-display:    48px;
-  --text-headline:   32px;
-  --text-subhead:    22px;
-  --text-body-lg:    18px;
-  --text-body:       16px;
+  --text-display:    clamp(32px, 5vw, 40px);
+  --text-headline:   24px;
+  --text-subhead:    20px;
+  --text-body-lg:    17px;
+  --text-body:       15px;
   --text-body-sm:    14px;
   --text-caption:    12px;
   --text-overline:   11px;
   --text-code:       14px;
 
   /* Line Heights */
-  --lh-display:   1.2;
-  --lh-headline:  1.3;
+  --lh-display:   1.1;
+  --lh-headline:  1.2;
   --lh-subhead:   1.4;
   --lh-body-lg:   1.6;
-  --lh-body:      1.6;
+  --lh-body:      1.5;
   --lh-body-sm:   1.5;
   --lh-caption:   1.5;
   --lh-overline:  1.5;

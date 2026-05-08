@@ -16,34 +16,20 @@
 
   document.body.style.overflow = 'hidden';
 
-  const barFill = preloader.querySelector('.preloader__bar-fill');
-  const percentEl = document.getElementById('preloaderPercent');
-  
   let currentPercent = 0;
   let targetPercent = 0;
   let isDone = false;
 
-  // Smoother continuous animation
   function updateProgress() {
     if (isDone && currentPercent >= 99) {
       currentPercent = 100;
-      if (percentEl) percentEl.textContent = '100%';
-      if (barFill) barFill.style.width = '100%';
-      
-      setTimeout(finishLoading, 500);
+      setTimeout(finishLoading, 800); // Give time for the animation to be seen
       return;
     }
 
     if (currentPercent < targetPercent) {
-      // Easing: move faster when far, slower when close
       const diff = targetPercent - currentPercent;
-      currentPercent += Math.max(0.1, diff * 0.05);
-      
-      if (currentPercent > 100) currentPercent = 100;
-      
-      const displayPercent = Math.floor(currentPercent);
-      if (percentEl) percentEl.textContent = displayPercent + '%';
-      if (barFill) barFill.style.width = displayPercent + '%';
+      currentPercent += Math.max(0.5, diff * 0.2); // Faster leap
     }
 
     if (currentPercent < 100) {
@@ -52,14 +38,13 @@
   }
 
   function simulateLoading() {
-    // Realistic non-linear progress
+    // Faster simulation for better UX
     const steps = [
-      { t: 0,    p: 15 },
-      { t: 400,  p: 35 },
-      { t: 1000, p: 60 },
-      { t: 1800, p: 85 },
-      { t: 2500, p: 92 },
-      { t: 4000, p: 98 },
+      { t: 0,    p: 20 },
+      { t: 200,  p: 45 },
+      { t: 600,  p: 75 },
+      { t: 1000, p: 90 },
+      { t: 1500, p: 98 },
     ];
 
     steps.forEach(step => {
@@ -73,18 +58,39 @@
     preloader.classList.add('is-hidden');
     document.body.style.overflow = '';
     
-    // Premium reveal animation using GSAP if available
+    // Premium reveal animation using GSAP
     if (window.gsap) {
-      gsap.from('.hero__title-massive', {
+      const tl = gsap.timeline({ delay: 0.1 }); // Reduced delay
+
+      // 1. Reveal Title words one by one
+      tl.from('#heroTitle .word, #heroTitle .hero__amp', {
         y: 60,
         opacity: 0,
+        rotationX: -45,
+        stagger: 0.08,
         duration: 1,
-        ease: 'power4.out',
-        delay: 0.2
+        ease: 'power4.out'
       });
+
+      // 2. Reveal Hero Content
+      tl.from('.hero__right .reveal-right, .hero__right .reveal-stagger', {
+        x: 30,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        ease: 'power3.out'
+      }, "-=0.7");
+
+      // 4. Reveal Marquee
+      tl.from('.hero__marquee-wrapper', {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out'
+      }, "-=0.4");
     }
     
-    setTimeout(() => preloader.remove(), 1000);
+    setTimeout(() => preloader.remove(), 800); // Faster cleanup
   }
 
   // Start the show
@@ -94,13 +100,14 @@
   window.addEventListener('load', () => {
     isDone = true;
     targetPercent = 100;
+    currentPercent = 99; // Force jump to near end
   });
 
   // Fallback if load event takes too long
   setTimeout(() => {
     isDone = true;
     targetPercent = 100;
-  }, 6000);
+  }, 2500); // Reduced fallback
 })();
 
 /* ============================================================
@@ -252,20 +259,53 @@ document.querySelectorAll('.stat-card__number[data-target]').forEach(el => {
 
 
 /* ============================================================
-   SMOOTH SCROLL — offset for fixed nav
+   UI ENHANCEMENTS: Reveal Animations & Back to Top
    ============================================================ */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', e => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    const navH = navbar?.offsetHeight ?? 72;
-    window.scrollTo({
-      top: target.offsetTop - navH - 8,
-      behavior: 'smooth',
-    });
+(function() {
+  const backToTop = document.getElementById('backToTop');
+  const scrollIndicator = document.querySelector('.scroll-indicator');
+  const sections = document.querySelectorAll('section');
+
+  // 1. Back to Top & Scroll Indicator Toggle
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      backToTop.classList.add('is-visible');
+    } else {
+      backToTop.classList.remove('is-visible');
+    }
+
+    if (window.scrollY > 100) {
+      if (scrollIndicator) scrollIndicator.style.opacity = '0';
+    } else {
+      if (scrollIndicator) scrollIndicator.style.opacity = '0.7';
+    }
   });
-});
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 2. Section Reveal Animation using Intersection Observer
+  const revealOptions = {
+    threshold: 0.15,
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        // Optional: stop observing once revealed
+        // revealObserver.unobserve(entry.target);
+      }
+    });
+  }, revealOptions);
+
+  sections.forEach(section => {
+    section.classList.add('reveal-section');
+    revealObserver.observe(section);
+  });
+})();
 
 /* ============================================================
    CONTACT FORM — simple client-side validation
@@ -388,3 +428,71 @@ const heroObserver = new IntersectionObserver((entries) => {
 if (heroWrapper) {
   heroObserver.observe(heroWrapper); 
 }
+
+/* ============================================================
+   CUSTOM CURSOR LOGIC
+   ============================================================ */
+(function() {
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  const interactiveElements = document.querySelectorAll('a, button, .btn, .chip, .card');
+
+  if (!cursor || !follower || window.innerWidth <= 1024) return;
+
+  // Show custom cursor and hide default
+  document.body.classList.add('custom-cursor-active');
+
+  let mouseX = 0, mouseY = 0;
+  let followerX = 0, followerY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    
+    cursor.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+  });
+
+  // Smooth follower movement
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.15;
+    followerY += (mouseY - followerY) * 0.15;
+    
+    follower.style.transform = `translate3d(${followerX - 20}px, ${followerY - 20}px, 0)`;
+    requestAnimationFrame(animateFollower);
+  }
+  requestAnimationFrame(animateFollower);
+
+  // Hover states
+  interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.classList.add('active');
+      follower.classList.add('active');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.classList.remove('active');
+      follower.classList.remove('active');
+    });
+  });
+})();
+
+/* ============================================================
+   REFINED SMOOTH SCROLL
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    const href = anchor.getAttribute('href');
+    if (href === '#') return;
+    
+    const target = document.querySelector(href);
+    if (!target) return;
+    
+    e.preventDefault();
+    const navH = navbar?.offsetHeight ?? 72;
+    const targetPos = target.getBoundingClientRect().top + window.pageYOffset - navH;
+    
+    window.scrollTo({
+      top: targetPos,
+      behavior: 'smooth',
+    });
+  });
+});
