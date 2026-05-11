@@ -263,7 +263,6 @@ document.querySelectorAll('.stat-card__number[data-target]').forEach(el => {
    ============================================================ */
 (function() {
   const backToTop = document.getElementById('backToTop');
-  const scrollIndicator = document.querySelector('.scroll-indicator');
   const sections = document.querySelectorAll('section');
 
   // 1. Back to Top & Scroll Indicator Toggle
@@ -274,11 +273,6 @@ document.querySelectorAll('.stat-card__number[data-target]').forEach(el => {
       backToTop.classList.remove('is-visible');
     }
 
-    if (window.scrollY > 100) {
-      if (scrollIndicator) scrollIndicator.style.opacity = '0';
-    } else {
-      if (scrollIndicator) scrollIndicator.style.opacity = '0.7';
-    }
   });
 
   backToTop.addEventListener('click', () => {
@@ -295,15 +289,21 @@ document.querySelectorAll('.stat-card__number[data-target]').forEach(el => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-revealed');
-        // Optional: stop observing once revealed
-        // revealObserver.unobserve(entry.target);
       }
     });
   }, revealOptions);
 
+  // Apply to sections (except hero which has its own entry animation)
   sections.forEach(section => {
-    section.classList.add('reveal-section');
-    revealObserver.observe(section);
+    if (section.id !== 'hero') {
+      section.classList.add('reveal-section');
+      revealObserver.observe(section);
+    }
+  });
+
+  // Also observe any elements that already have reveal-section in HTML
+  document.querySelectorAll('.reveal-section').forEach(el => {
+    revealObserver.observe(el);
   });
 })();
 
