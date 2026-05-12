@@ -25,7 +25,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .navbar {
     background: #ffffff !important;
     backdrop-filter: none;
@@ -66,6 +66,12 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+}
+
+@media (max-width: 1100px) {
+  .navbar__links {
+    display: none;
+  }
 }
 
 .navbar__link {

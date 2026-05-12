@@ -838,15 +838,12 @@ section:last-of-type {
   }
 }
 
-@media (max-width: 768px) {
-  .skill-categories {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 1100px) {
   .navbar__links,
+  .navbar__dynamic-contact,
   #navCta { display: none; }
 
-  .navbar__hamburger { display: flex; }
+  .navbar__hamburger { display: flex !important; }
 
   .footer__inner {
     flex-direction: column;
@@ -899,9 +896,7 @@ section:last-of-type {
   }
 }
 
-@media (min-width: 769px) {
-  .navbar__hamburger { display: none; }
-  .navbar__mobile-menu { display: none !important; }
-}
+@media (min-width: 1101px) {
+  .navbar__hamburger { display: none !important; }
   .navbar__mobile-menu { display: none !important; }
 }

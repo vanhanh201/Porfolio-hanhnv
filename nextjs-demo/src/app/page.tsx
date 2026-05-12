@@ -100,14 +100,21 @@ export default function PortfolioV2() {
         {/* About Section */}
         <MotionSection id="about" className="py-32 bg-slate-50/50">
           <div className="max-w-7xl mx-auto px-6">
+            <div className="mb-20 text-center space-y-4">
+              <div className="inline-flex items-center space-x-2 px-6 py-2 bg-blue-50/50 border border-blue-100 rounded-full text-blue-600 text-[11px] font-black uppercase tracking-[0.2em]">
+                <User size={14} />
+                <span>About Me</span>
+              </div>
+              <h3 className="text-5xl md:text-6xl font-black tracking-tight">
+                Value Proposition
+              </h3>
+              <p className="text-slate-500 font-medium max-w-2xl mx-auto text-lg">
+                Bridging technical complexity with elegant user experiences.
+              </p>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
               <div className="space-y-8">
-                <div className="space-y-4">
-                  <h2 className="text-[13px] font-black uppercase tracking-[0.3em] text-blue-600">About Me</h2>
-                  <h3 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
-                    Professional Journey & Value Proposition
-                  </h3>
-                </div>
                 <div className="space-y-6 text-lg text-slate-600 leading-relaxed">
                   <p>
                     I am <strong className="text-slate-900">Nguyen Van Hanh</strong>, a recent IT graduate with a deep-rooted passion for technology and its ability to transform business operations.
@@ -149,8 +156,14 @@ export default function PortfolioV2() {
         <MotionSection id="experience" className="py-32">
           <div className="max-w-7xl mx-auto px-6">
             <div className="mb-20 text-center space-y-4">
-              <h2 className="text-[13px] font-black uppercase tracking-[0.3em] text-blue-600">Experience</h2>
-              <h3 className="text-5xl font-black tracking-tight">Professional Journey</h3>
+              <div className="inline-flex items-center space-x-2 px-6 py-2 bg-blue-50/50 border border-blue-100 rounded-full text-blue-600 text-[11px] font-black uppercase tracking-[0.2em]">
+                <Briefcase size={14} />
+                <span>Experience</span>
+              </div>
+              <h3 className="text-5xl md:text-6xl font-black tracking-tight">Professional Journey</h3>
+              <p className="text-slate-500 font-medium max-w-2xl mx-auto text-lg">
+                Hands-on roles bridging business requirements and technical implementation.
+              </p>
             </div>
 
             <div className="space-y-12">
@@ -226,9 +239,15 @@ export default function PortfolioV2() {
         {/* Skills Section */}
         <MotionSection id="skills" className="py-32 bg-slate-900 text-white overflow-hidden relative">
           <div className="max-w-7xl mx-auto px-6 relative z-10">
-            <div className="mb-20 space-y-4">
-              <h2 className="text-[13px] font-black uppercase tracking-[0.3em] text-blue-400">Expertise</h2>
-              <h3 className="text-5xl font-black tracking-tight">Skills & Tools</h3>
+            <div className="mb-20 text-center space-y-4">
+              <div className="inline-flex items-center space-x-2 px-6 py-2 bg-white/5 border border-white/10 rounded-full text-blue-400 text-[11px] font-black uppercase tracking-[0.2em]">
+                <Code size={14} />
+                <span>Expertise</span>
+              </div>
+              <h3 className="text-5xl md:text-6xl font-black tracking-tight">Skills & Tools</h3>
+              <p className="text-slate-400 font-medium max-w-2xl mx-auto text-lg">
+                The technical stack and methodologies I use to solve complex problems.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
