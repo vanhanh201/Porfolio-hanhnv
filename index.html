@@ -368,93 +368,54 @@
      ============================================================ -->
     <section id="about" class="section about-section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-header__eyebrow"
-            ><i class="fa-solid fa-user-tie"></i> About</span
-          >
-          <h2>Professional Journey & Value Proposition</h2>
-          <p>Bridging Technical Knowledge with Business Efficiency.</p>
-        </div>
-
-        <div class="about__grid">
-          <!-- Bio -->
-          <div class="about__bio reveal-left">
-            <h3 class="about__subtitle">About Me</h3>
-            <p class="text-body-lg">
-              I am <strong>Nguyen Van Hanh</strong>, a recent Information
-              Technology graduate from
-              <strong>Ho Chi Minh City University of Transport</strong>. I
-              possess a deep-rooted passion for technology and its ability to
-              transform business operations.
-            </p>
-            <p>
-              My career is oriented towards
-              <strong>ERP software implementation</strong> and system
-              optimization. I am a self-driven learner who enjoys discovering
-              new technologies and finding ways to express my potential in a
-              professional, growth-oriented environment.
-            </p>
+        <div class="about__layout">
+          <!-- Left: Bio -->
+          <div class="about__content reveal-left">
+            <span class="about__eyebrow">ABOUT ME</span>
+            <h2 class="about__heading">Professional Journey & Value Proposition</h2>
+            <div class="about__text">
+              <p>I am <strong>Nguyen Van Hanh</strong>, a recent IT graduate with a deep-rooted passion for technology and its ability to transform business operations.</p>
+              <p>My career is oriented towards ERP software implementation and system optimization. I am a self-driven learner who enjoys discovering new technologies and finding ways to express my potential.</p>
+            </div>
             <div class="about__tags">
-              <span class="badge badge-primary">ERP Specialist</span>
-              <span class="badge badge-mint">Continuous Learner</span>
-              <span class="badge badge-secondary">Collaborative</span>
+              <span class="about__tag-pill">ERP Specialist</span>
+              <span class="about__tag-pill">Continuous Learner</span>
+              <span class="about__tag-pill">Collaborative</span>
             </div>
           </div>
 
-          <!-- What I Provide -->
-          <div class="about__services reveal-stagger">
-            <h3 class="about__subtitle">What I Can Provide</h3>
-
-            <div class="service-card">
-              <div class="service-card__icon">
-                <i class="fa-solid fa-server"></i>
+          <!-- Right: 2x2 Grid -->
+          <div class="about__grid reveal-right">
+            <div class="about-card">
+              <div class="about-card__icon">
+                <i class="fa-solid fa-briefcase"></i>
               </div>
-              <div class="service-card__content">
-                <h4>ERP Implementation</h4>
-                <p>
-                  Passionate about implementing and guiding the deployment of
-                  ERP software to improve business logic.
-                </p>
-              </div>
+              <h4 class="about-card__title">ERP Implementation</h4>
+              <p class="about-card__text">Passionate about deploying software to improve business logic.</p>
             </div>
 
-            <div class="service-card">
-              <div class="service-card__icon">
-                <i class="fa-solid fa-users-rectangle"></i>
+            <div class="about-card">
+              <div class="about-card__icon">
+                <i class="fa-solid fa-users"></i>
               </div>
-              <div class="service-card__content">
-                <h4>Presentation & Guidance</h4>
-                <p>
-                  Proven ability to present, guide, and effectively train users
-                  on complex technical systems.
-                </p>
-              </div>
+              <h4 class="about-card__title">Teamwork</h4>
+              <p class="about-card__text">Supporting product development through communication.</p>
             </div>
 
-            <div class="service-card">
-              <div class="service-card__icon">
-                <i class="fa-solid fa-people-group"></i>
+            <div class="about-card">
+              <div class="about-card__icon">
+                <i class="fa-solid fa-palette"></i>
               </div>
-              <div class="service-card__content">
-                <h4>Teamwork & Collaboration</h4>
-                <p>
-                  Strong experience in supporting successful product development
-                  through effective communication and group effort.
-                </p>
-              </div>
+              <h4 class="about-card__title">UI/UX Design</h4>
+              <p class="about-card__text">Creating intuitive interfaces in Figma and beyond.</p>
             </div>
 
-            <div class="service-card">
-              <div class="service-card__icon">
-                <i class="fa-solid fa-book-open"></i>
+            <div class="about-card">
+              <div class="about-card__icon">
+                <i class="fa-solid fa-code"></i>
               </div>
-              <div class="service-card__content">
-                <h4>Specialized Documentation</h4>
-                <p>
-                  Proficient in reading and understanding specialized English
-                  technical documents to stay ahead of industry trends.
-                </p>
-              </div>
+              <h4 class="about-card__title">Technical Specs</h4>
+              <p class="about-card__text">Documenting SRS and BluePrint with precision.</p>
             </div>
           </div>
         </div>
@@ -480,120 +441,79 @@
         <div class="experience__list">
           <!-- HQSOFT EXPERIENCE CARD -->
           <div class="exp-card reveal-section">
-            <div class="exp-header">
-              <div class="exp-company-info">
-                <div class="exp-company-logo">HQ</div>
-                <div>
-                  <h3 class="exp-company-name">HQSOFT</h3>
-                  <span class="exp-role-tag">Intern</span>
+            <div class="exp-card__inner">
+              <!-- Left: Company Info -->
+              <div class="exp-card__info">
+                <div class="exp-company">
+                  <div class="exp-company__logo">HQ</div>
+                  <div class="exp-company__text">
+                    <h3 class="exp-company__name">HQSOFT</h3>
+                    <p class="exp-company__role">SOLUTION EXPERT INTERN</p>
+                  </div>
+                </div>
+                <div class="exp-meta-list">
+                  <div class="exp-meta-item">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span>Jul 2024 — Present</span>
+                  </div>
+                  <div class="exp-meta-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Ho Chi Minh City</span>
+                  </div>
+                </div>
+                <div class="exp-industry">
+                  <span class="badge badge-industry">DISTRIBUTION & RETAIL</span>
                 </div>
               </div>
-              <div class="exp-meta">
-                <div class="exp-timeline-badge">
-                  <i class="fa-regular fa-calendar-days"></i>
-                  Jul 2024 — Present
-                </div>
-                <div class="exp-location">
-                  <i class="fa-solid fa-location-dot"></i>
-                  Ho Chi Minh City
-                </div>
-              </div>
-            </div>
 
-            <div class="exp-job-title">Distribution & Retail Solution Expert</div>
-
-            <div class="exp-content-grid">
-              <div class="exp-responsibilities">
-                <h4 class="exp-section-title">
-                  <i class="fa-solid fa-list-check"></i>
-                  Key Responsibilities
-                </h4>
-                <ul class="exp-list">
+              <!-- Right: Responsibilities -->
+              <div class="exp-card__desc">
+                <h4 class="exp-desc-title">Key Responsibilities <i class="fa-solid fa-chevron-right"></i></h4>
+                <ul class="exp-bullet-list">
                   <li>Elicited business requirements and documented complex operational workflows.</li>
-                  <li>Managed technical documentation including <span class="badge badge-primary">SRS</span> and <span class="badge badge-primary">BluePrint</span>.</li>
-                  <li>Spearheaded the implementation of the <span class="badge badge-primary">MCP (Map Call Plan)</span> module.</li>
-                  <li>Designed high-fidelity mockups in Figma for Retail Visit and Campaign Management.</li>
+                  <li>Managed technical documentation including SRS and BluePrint.</li>
+                  <li>Spearheaded implementation of the MCP (Map Call Plan) module.</li>
+                  <li>Designed high-fidelity mockups in Figma for Retail Visit.</li>
                 </ul>
-              </div>
-
-              <div class="exp-outcomes">
-                <h4 class="exp-section-title">
-                  <i class="fa-solid fa-chart-line"></i>
-                  Key Outcomes
-                </h4>
-                <div class="outcome-pill">
-                  <div class="outcome-icon">
-                    <i class="fa-solid fa-route"></i>
-                  </div>
-                  <div class="outcome-text">
-                    <strong>MCP Deployed</strong>
-                    Optimized sales routes live
-                  </div>
-                </div>
-                <div class="outcome-pill">
-                  <div class="outcome-icon">
-                    <i class="fa-solid fa-file-invoice"></i>
-                  </div>
-                  <div class="outcome-text">
-                    <strong>SRS Management</strong>
-                    Documentation for 3+ core modules
-                  </div>
-                </div>
               </div>
             </div>
           </div>
 
           <!-- SICHAIN TECHNOLOGY CARD -->
           <div class="exp-card reveal-section">
-            <div class="exp-header">
-              <div class="exp-company-info">
-                <div class="exp-company-logo">ST</div>
-                <div>
-                  <h3 class="exp-company-name">Sichain Technology</h3>
-                  <span class="exp-role-tag">2 Months</span>
+            <div class="exp-card__inner">
+              <!-- Left: Company Info -->
+              <div class="exp-card__info">
+                <div class="exp-company">
+                  <div class="exp-company__logo">ST</div>
+                  <div class="exp-company__text">
+                    <h3 class="exp-company__name">Sichain Technology</h3>
+                    <p class="exp-company__role">BA / UI UX INTERN</p>
+                  </div>
+                </div>
+                <div class="exp-meta-list">
+                  <div class="exp-meta-item">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span>2024 (2 Months)</span>
+                  </div>
+                  <div class="exp-meta-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Ho Chi Minh City</span>
+                  </div>
+                </div>
+                <div class="exp-industry">
+                  <span class="badge badge-industry">BLOCKCHAIN & WEB3</span>
                 </div>
               </div>
-              <div class="exp-meta">
-                <div class="exp-timeline-badge">
-                  <i class="fa-regular fa-calendar-days"></i>
-                  2024
-                </div>
-                <div class="exp-location">
-                  <i class="fa-solid fa-location-dot"></i>
-                  Ho Chi Minh City
-                </div>
-              </div>
-            </div>
 
-            <div class="exp-job-title">BA / UI UX Intern</div>
-
-            <div class="exp-content-grid">
-              <div class="exp-responsibilities">
-                <h4 class="exp-section-title">
-                  <i class="fa-solid fa-list-check"></i>
-                  Key Responsibilities
-                </h4>
-                <ul class="exp-list">
+              <!-- Right: Responsibilities -->
+              <div class="exp-card__desc">
+                <h4 class="exp-desc-title">Key Responsibilities <i class="fa-solid fa-chevron-right"></i></h4>
+                <ul class="exp-bullet-list">
                   <li>Researched Blockchain Networks and Smart Contract logic.</li>
                   <li>Mapped complex Web3 user flows and designed intuitive interfaces.</li>
                   <li>Collaborated with developers to translate technical constraints into UI components.</li>
                 </ul>
-              </div>
-
-              <div class="exp-outcomes">
-                <h4 class="exp-section-title">
-                  <i class="fa-solid fa-chart-line"></i>
-                  Key Outcomes
-                </h4>
-                <div class="outcome-pill">
-                  <div class="outcome-icon">
-                    <i class="fa-solid fa-link"></i>
-                  </div>
-                  <div class="outcome-text">
-                    <strong>Web3 Expert</strong>
-                    Translated complex logic into UI
-                  </div>
-                </div>
               </div>
             </div>
           </div>
